@@ -167,6 +167,10 @@ a { text-decoration: none; color: inherit; }
 /* About */
 .about { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
 .about-image {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  object-position: center 30%;
   height: 450px;
   border-radius: var(--radius);
   background:
@@ -275,7 +279,11 @@ a { text-decoration: none; color: inherit; }
   .nav-links.open { display: flex; }
   .nav-links a { color: var(--dark); }
   .about, .contact { grid-template-columns: 1fr; }
-  .about-image { height: 300px; }
+  .about-image {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  object-position: center 30%; height: 300px; }
   .hero-content { margin: 0 auto; }
   .hero {
     background:
