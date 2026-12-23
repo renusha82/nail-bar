@@ -214,6 +214,38 @@ a { text-decoration: none; color: inherit; }
 .booking-form input:focus,
 .booking-form select:focus,
 .booking-form textarea:focus { outline: 2px solid var(--pink); border-color: transparent; }
+/* Booking calendar */
+.field-label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 8px; }
+.calendar { background: var(--white); border-radius: 12px; padding: 18px; border: 1px solid #ead9dd; }
+.cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.cal-title { font-family: "Playfair Display", serif; font-weight: 700; font-size: 1.1rem; }
+.cal-nav {
+  background: var(--cream); border: none; width: 34px; height: 34px; border-radius: 50%;
+  font-size: 1.3rem; cursor: pointer; color: var(--dark); transition: background 0.2s;
+}
+.cal-nav:hover:not(:disabled) { background: var(--pink); color: var(--white); }
+.cal-nav:disabled { opacity: 0.3; cursor: not-allowed; }
+.cal-weekdays, .cal-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+.cal-weekdays span { font-size: 0.75rem; font-weight: 600; color: var(--gray); padding: 4px 0; }
+.cal-day {
+  aspect-ratio: 1; border: none; background: transparent; border-radius: 50%;
+  font-family: inherit; font-size: 0.9rem; cursor: pointer; color: var(--dark); transition: all 0.2s;
+}
+.cal-day:hover:not(:disabled) { background: #fbe3e8; }
+.cal-day:disabled { color: #cfc4c8; cursor: not-allowed; }
+.cal-day.today { border: 1px solid var(--pink-dark); }
+.cal-day.selected { background: var(--pink-dark); color: var(--white); font-weight: 600; }
+.slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 8px; }
+.slot {
+  padding: 9px 6px; border: 1px solid #ead9dd; background: var(--white); border-radius: 8px;
+  font-family: inherit; font-size: 0.85rem; cursor: pointer; transition: all 0.2s;
+}
+.slot:hover:not(:disabled) { border-color: var(--pink-dark); }
+.slot:disabled { color: #cfc4c8; text-decoration: line-through; cursor: not-allowed; }
+.slot.selected { background: var(--pink-dark); border-color: var(--pink-dark); color: var(--white); }
+.selection { font-size: 0.9rem; color: var(--gray); text-align: center; }
+.selection.chosen { color: var(--dark); font-weight: 500; }
+
 .form-message { text-align: center; font-weight: 500; color: var(--pink-dark); min-height: 1.5em; }
 
 /* Footer */
