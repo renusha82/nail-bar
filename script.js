@@ -1,7 +1,7 @@
 /* ---------------- Auto-update: reload if a newer version is published ---------------- */
 // When you publish changes, bump SITE_VERSION here, "version" in version.json,
 // and the ?v= numbers on styles.css / script.js in index.html.
-const SITE_VERSION = 6;
+const SITE_VERSION = 7;
 
 (async () => {
   try {
