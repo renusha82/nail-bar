@@ -7,7 +7,7 @@
   <meta name="description" content="Nail Bar - manicures, pedicures, gel, acrylics and nail art in a relaxing studio." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body>
 
@@ -171,7 +171,23 @@
           <option>Custom Nail Art</option>
           <option>Dip Powder</option>
         </select>
-        <input type="date" id="date" required />
+        <div class="calendar" id="calendar">
+          <label class="field-label">Choose a Date</label>
+          <div class="cal-header">
+            <button type="button" class="cal-nav" id="calPrev" aria-label="Previous month">&#8249;</button>
+            <span class="cal-title" id="calTitle"></span>
+            <button type="button" class="cal-nav" id="calNext" aria-label="Next month">&#8250;</button>
+          </div>
+          <div class="cal-weekdays">
+            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+          </div>
+          <div class="cal-days" id="calDays"></div>
+        </div>
+        <div class="time-slots" id="timeSlotsWrap" hidden>
+          <label class="field-label">Choose a Time</label>
+          <div class="slots" id="timeSlots"></div>
+        </div>
+        <p class="selection" id="selection">Please select a date and time.</p>
         <textarea id="message" rows="3" placeholder="Special requests (optional)"></textarea>
         <button type="submit" class="btn">Request Booking</button>
         <p class="form-message" id="formMessage"></p>
@@ -187,6 +203,6 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
 </body>
 </html>
