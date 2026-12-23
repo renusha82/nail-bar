@@ -1,7 +1,7 @@
 /* ---------------- Auto-update: reload if a newer version is published ---------------- */
 // When you publish changes, bump SITE_VERSION here, "version" in version.json,
 // and the ?v= numbers on styles.css / script.js in index.html.
-const SITE_VERSION = 3;
+const SITE_VERSION = 4;
 
 (async () => {
   try {
@@ -158,7 +158,12 @@ renderSlots();
 /* ---------------- Booking form (demo only - no backend) ---------------- */
 const form = document.getElementById("bookingForm");
 const formMessage = document.getElementById("formMessage");
-form.addEventListener("submit", (e) => {
+const submitBtn = form.querySelector('button[type="submit"]');
+
+// Web3Forms access key (from https://web3forms.com) - bookings are emailed to the address it was created for.
+const WEB3FORMS_ACCESS_KEY = "";
+
+form.addEventListener("submit", async (e) => {
   e.preventDefault();
   if (!selectedDate || selectedTime === null) {
     formMessage.textContent = "Please choose a date and time from the calendar.";
@@ -166,13 +171,61 @@ form.addEventListener("submit", (e) => {
     return;
   }
   const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const phone = document.getElementById("phone").value.trim();
   const service = document.getElementById("service").value;
-  formMessage.textContent = `Thank you, ${name}! Your request for a ${service} on ${formatDate(selectedDate)} at ${formatHour(selectedTime)} has been received. We'll contact you shortly to confirm.`;
-  form.reset();
-  selectedDate = null;
-  selectedTime = null;
-  renderCalendar();
-  renderSlots();
+  const notes = document.getElementById("message").value.trim();
+  const when = `${formatDate(selectedDate)} at ${formatHour(selectedTime)}`;
+
+  // Until a Web3Forms key is added, just show the confirmation (no email is sent).
+  if (!WEB3FORMS_ACCESS_KEY) {
+    formMessage.textContent = `Thank you, ${name}! Your request for a ${service} on ${when} has been received. We'll contact you shortly to confirm.`;
+    form.reset();
+    selectedDate = null;
+    selectedTime = null;
+    renderCalendar();
+    renderSlots();
+    return;
+  }
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Sending...";
+  formMessage.textContent = "";
+
+  try {
+    const res = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        access_key: WEB3FORMS_ACCESS_KEY,
+        subject: `New Nail Bar booking: ${service} on ${when}`,
+        from_name: "Nail Bar Website",
+        replyto: email,
+        "Client Name": name,
+        "Client Email": email,
+        "Client Phone": phone || "Not provided",
+        Service: service,
+        "Appointment Date": formatDate(selectedDate),
+        "Appointment Time": formatHour(selectedTime),
+        "Special Requests": notes || "None",
+        botcheck: "",
+      }),
+    });
+    const data = await res.json();
+    if (!data.success) throw new Error(data.message || "Submission failed");
+
+    formMessage.textContent = `Thank you, ${name}! Your request for a ${service} on ${when} has been sent. We'll contact you shortly to confirm.`;
+    form.reset();
+    selectedDate = null;
+    selectedTime = null;
+    renderCalendar();
+    renderSlots();
+  } catch (err) {
+    formMessage.textContent = "Sorry, we couldn't send your booking right now. Please try again or call us.";
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Request Booking";
+  }
 });
 
 // Footer year
