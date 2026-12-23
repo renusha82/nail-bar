@@ -12,20 +12,148 @@ navLinks.querySelectorAll("a").forEach((link) =>
   link.addEventListener("click", () => navLinks.classList.remove("open"))
 );
 
-// Prevent booking dates in the past
-const dateInput = document.getElementById("date");
-dateInput.min = new Date().toISOString().split("T")[0];
+/* ---------------- Booking calendar ---------------- */
 
-// Booking form (demo only - no backend)
+// Opening hours per weekday (0 = Sunday): [open hour, close hour]
+const OPENING_HOURS = {
+  0: [10, 17], // Sunday
+  1: [9, 20], 2: [9, 20], 3: [9, 20], 4: [9, 20], 5: [9, 20], // Mon-Fri
+  6: [9, 18], // Saturday
+};
+const MONTHS_AHEAD = 3; // how far in advance clients can book
+
+const calTitle = document.getElementById("calTitle");
+const calDays = document.getElementById("calDays");
+const calPrev = document.getElementById("calPrev");
+const calNext = document.getElementById("calNext");
+const slotsWrap = document.getElementById("timeSlotsWrap");
+const slotsEl = document.getElementById("timeSlots");
+const selectionEl = document.getElementById("selection");
+
+const today = new Date();
+today.setHours(0, 0, 0, 0);
+const firstMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+const lastMonth = new Date(today.getFullYear(), today.getMonth() + MONTHS_AHEAD, 1);
+
+let viewMonth = new Date(firstMonth);
+let selectedDate = null;
+let selectedTime = null;
+
+const sameDay = (a, b) => a && b && a.toDateString() === b.toDateString();
+const formatDate = (d) =>
+  d.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+const formatHour = (h) => `${h % 12 || 12}:00 ${h < 12 ? "AM" : "PM"}`;
+
+function renderCalendar() {
+  calTitle.textContent = viewMonth.toLocaleDateString("en-IN", { month: "long", year: "numeric" });
+  calPrev.disabled = viewMonth <= firstMonth;
+  calNext.disabled = viewMonth >= lastMonth;
+  calDays.innerHTML = "";
+
+  const year = viewMonth.getFullYear();
+  const month = viewMonth.getMonth();
+  const startOffset = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const maxDate = new Date(today.getFullYear(), today.getMonth() + MONTHS_AHEAD + 1, 0);
+
+  for (let i = 0; i < startOffset; i++) calDays.appendChild(document.createElement("span"));
+
+  for (let day = 1; day <= daysInMonth; day++) {
+    const date = new Date(year, month, day);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "cal-day";
+    btn.textContent = day;
+    btn.disabled = date < today || date > maxDate || availableSlots(date).length === 0;
+    if (sameDay(date, today)) btn.classList.add("today");
+    if (sameDay(date, selectedDate)) btn.classList.add("selected");
+    btn.addEventListener("click", () => {
+      selectedDate = date;
+      selectedTime = null;
+      renderCalendar();
+      renderSlots();
+    });
+    calDays.appendChild(btn);
+  }
+}
+
+// Hourly slots; last slot starts one hour before closing. Past times today are skipped.
+function availableSlots(date) {
+  const [open, close] = OPENING_HOURS[date.getDay()];
+  const now = new Date();
+  const slots = [];
+  for (let h = open; h < close; h++) {
+    if (sameDay(date, now) && h <= now.getHours()) continue;
+    slots.push(h);
+  }
+  return slots;
+}
+
+function renderSlots() {
+  slotsEl.innerHTML = "";
+  if (!selectedDate) {
+    slotsWrap.hidden = true;
+    updateSelection();
+    return;
+  }
+  slotsWrap.hidden = false;
+  availableSlots(selectedDate).forEach((h) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "slot";
+    btn.textContent = formatHour(h);
+    if (selectedTime === h) btn.classList.add("selected");
+    btn.addEventListener("click", () => {
+      selectedTime = h;
+      renderSlots();
+    });
+    slotsEl.appendChild(btn);
+  });
+  updateSelection();
+}
+
+function updateSelection() {
+  if (selectedDate && selectedTime !== null) {
+    selectionEl.textContent = `Selected: ${formatDate(selectedDate)} at ${formatHour(selectedTime)}`;
+    selectionEl.classList.add("chosen");
+  } else {
+    selectionEl.textContent = selectedDate
+      ? `${formatDate(selectedDate)} – now pick a time.`
+      : "Please select a date and time.";
+    selectionEl.classList.remove("chosen");
+  }
+}
+
+calPrev.addEventListener("click", () => {
+  viewMonth.setMonth(viewMonth.getMonth() - 1);
+  renderCalendar();
+});
+calNext.addEventListener("click", () => {
+  viewMonth.setMonth(viewMonth.getMonth() + 1);
+  renderCalendar();
+});
+
+renderCalendar();
+renderSlots();
+
+/* ---------------- Booking form (demo only - no backend) ---------------- */
 const form = document.getElementById("bookingForm");
 const formMessage = document.getElementById("formMessage");
 form.addEventListener("submit", (e) => {
   e.preventDefault();
+  if (!selectedDate || selectedTime === null) {
+    formMessage.textContent = "Please choose a date and time from the calendar.";
+    document.getElementById("calendar").scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
   const name = document.getElementById("name").value.trim();
   const service = document.getElementById("service").value;
-  const date = document.getElementById("date").value;
-  formMessage.textContent = `Thank you, ${name}! Your request for a ${service} on ${date} has been received. We'll contact you shortly to confirm.`;
+  formMessage.textContent = `Thank you, ${name}! Your request for a ${service} on ${formatDate(selectedDate)} at ${formatHour(selectedTime)} has been received. We'll contact you shortly to confirm.`;
   form.reset();
+  selectedDate = null;
+  selectedTime = null;
+  renderCalendar();
+  renderSlots();
 });
 
 // Footer year
