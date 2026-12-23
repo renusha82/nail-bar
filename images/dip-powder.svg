@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-label="Dip powder jars and colourful nails">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fdf6f3"/>
+      <stop offset="1" stop-color="#f6d5dd"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.8"/>
+    </linearGradient>
+    <radialGradient id="sparkle">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="600" fill="url(#bg)"/>
+  <circle cx="760" cy="110" r="150" fill="#e8a0b4" opacity="0.25"/>
+  <circle cx="120" cy="520" r="170" fill="#c96f8c" opacity="0.15"/>
+  <ellipse cx="450" cy="505" rx="390" ry="34" fill="#c96f8c" opacity="0.15"/>
+
+  <!-- Jar 1: rose -->
+  <g transform="translate(150,250)">
+    <rect x="0" y="0" width="170" height="40" rx="10" fill="#2d2327"/>
+    <rect x="10" y="40" width="150" height="200" rx="22" fill="#e8a0b4"/>
+    <path d="M10 120 Q85 95 160 120 L160 218 Q160 240 138 240 L32 240 Q10 240 10 218 Z" fill="#c96f8c"/>
+    <rect x="10" y="40" width="150" height="200" rx="22" fill="url(#glass)" opacity="0.5"/>
+    <rect x="30" y="150" width="110" height="46" rx="8" fill="#ffffff" opacity="0.9"/>
+    <text x="85" y="180" font-family="Georgia, serif" font-size="20" text-anchor="middle" fill="#2d2327">ROSE</text>
+  </g>
+
+  <!-- Jar 2: lilac glitter (front, larger) -->
+  <g transform="translate(360,200)">
+    <rect x="0" y="0" width="190" height="44" rx="10" fill="#2d2327"/>
+    <rect x="10" y="44" width="170" height="246" rx="24" fill="#cdb4db"/>
+    <path d="M10 140 Q95 110 180 140 L180 266 Q180 290 156 290 L34 290 Q10 290 10 266 Z" fill="#a98bc4"/>
+    <g fill="#ffffff">
+      <circle cx="50" cy="170" r="4"/><circle cx="120" cy="160" r="3"/><circle cx="150" cy="210" r="4"/>
+      <circle cx="70" cy="240" r="3"/><circle cx="110" cy="260" r="4"/><circle cx="40" cy="220" r="2.5"/>
+    </g>
+    <rect x="10" y="44" width="170" height="246" rx="24" fill="url(#glass)" opacity="0.5"/>
+    <rect x="35" y="180" width="120" height="50" rx="8" fill="#ffffff" opacity="0.9"/>
+    <text x="95" y="212" font-family="Georgia, serif" font-size="20" text-anchor="middle" fill="#2d2327">LILAC</text>
+  </g>
+
+  <!-- Jar 3: nude -->
+  <g transform="translate(590,260)">
+    <rect x="0" y="0" width="160" height="38" rx="10" fill="#2d2327"/>
+    <rect x="10" y="38" width="140" height="192" rx="22" fill="#f0d9cc"/>
+    <path d="M10 110 Q80 88 150 110 L150 208 Q150 230 128 230 L32 230 Q10 230 10 208 Z" fill="#d4b5a0"/>
+    <rect x="10" y="38" width="140" height="192" rx="22" fill="url(#glass)" opacity="0.5"/>
+    <rect x="28" y="140" width="104" height="44" rx="8" fill="#ffffff" opacity="0.9"/>
+    <text x="80" y="169" font-family="Georgia, serif" font-size="20" text-anchor="middle" fill="#2d2327">NUDE</text>
+  </g>
+
+  <!-- Painted nail tips -->
+  <g transform="translate(130,90)">
+    <path d="M0 70 Q0 0 30 0 Q60 0 60 70 Z" fill="#c96f8c"/>
+    <path d="M80 80 Q80 5 112 5 Q144 5 144 80 Z" fill="#a98bc4"/>
+    <path d="M164 74 Q164 2 195 2 Q226 2 226 74 Z" fill="#d4b5a0"/>
+    <path d="M10 20 Q14 8 24 6" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.7"/>
+    <path d="M92 25 Q96 12 106 10" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.7"/>
+    <path d="M175 20 Q179 8 189 6" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.7"/>
+  </g>
+
+  <!-- Sparkles -->
+  <g fill="#ffffff">
+    <path d="M700 170 l8 22 22 8 -22 8 -8 22 -8 -22 -22 -8 22 -8z"/>
+    <path d="M330 140 l5 14 14 5 -14 5 -5 14 -5 -14 -14 -5 14 -5z" opacity="0.9"/>
+    <path d="M800 420 l6 16 16 6 -16 6 -6 16 -6 -16 -16 -6 16 -6z" opacity="0.8"/>
+  </g>
+</svg>
