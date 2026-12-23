@@ -1,3 +1,22 @@
+/* ---------------- Auto-update: reload if a newer version is published ---------------- */
+// When you publish changes, bump SITE_VERSION here, "version" in version.json,
+// and the ?v= numbers on styles.css / script.js in index.html.
+const SITE_VERSION = 3;
+
+(async () => {
+  try {
+    const res = await fetch("version.json", { cache: "no-store" });
+    const { version } = await res.json();
+    const key = "nailbar-refreshed-to";
+    if (version !== SITE_VERSION && sessionStorage.getItem(key) !== String(version)) {
+      sessionStorage.setItem(key, String(version)); // prevents reload loops
+      await fetch(location.href, { cache: "reload" }); // replace the stale copy in the browser cache
+      location.reload();
+    }
+  } catch (err) {
+    // Offline or blocked - just keep showing the current page.
+  }
+})();
 // Header background on scroll
 const header = document.getElementById("header");
 window.addEventListener("scroll", () => {
